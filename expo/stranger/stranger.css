@@ -1,0 +1,610 @@
+/* ========== PAGE EXPOSITION : STRANGER ========== */
+
+/* La page défile : annule le blocage de hauteur de style.css */
+html,
+body.page-stranger {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.page-stranger {
+  background-color: white;
+  color: black;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding-bottom: 4rem; /* évite que le footer fixe masque le bas de page */
+}
+
+/* Logo en haut à gauche (défini ici pour ne pas toucher à style.css) */
+.page-stranger .site-name {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5rem;
+  text-transform: lowercase;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  z-index: 12;
+}
+
+/* Thème clair pour les éléments communs */
+.page-stranger .site-name,
+.page-stranger .burger,
+.page-stranger .menu a,
+.page-stranger .language-selector,
+.page-stranger .language-selector a,
+.page-stranger .copyright {
+  color: black !important;
+  background-color: transparent !important;
+}
+
+.page-stranger .burger {
+  background-color: black !important;
+}
+
+.page-stranger .menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid black;
+}
+
+.page-stranger .menu a:hover {
+  color: black;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== SECTION 1 : TEXTE + AFFICHE À DROITE ========== */
+
+.stranger-intro {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 4.5rem 7% 3rem 30px;
+}
+
+.stranger-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 3.5rem;   /* le titre démarre plus bas que le haut de l'affiche */
+}
+
+.stranger-titre {
+  margin: 0 0 2rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Liste « client / année / par offrm / crédits » */
+.stranger-infos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+  row-gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.stranger-infos dt {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stranger-infos dd {
+  margin: 0;
+}
+
+/* Mention en italique sous les infos */
+.stranger-note {
+  margin: 3rem 0 0 0;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.stranger-note a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stranger-note a:hover {
+  text-decoration: underline;
+}
+
+.stranger-affiche {
+  flex: 0 0 auto;
+  display: block;
+  height: 85vh;
+  width: auto;
+  max-width: 45vw;
+  object-fit: cover;
+}
+
+/* ========== SECTION 2 : GRAND TEXTE ========== */
+
+.stranger-texte-long {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 38% 1fr;   /* titre à gauche, texte à droite */
+  align-items: center;
+  padding: 6rem 9% 6rem 0;
+}
+
+.stranger-texte-long h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.stranger-texte-long p {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.stranger-texte-long p:last-child {
+  margin-bottom: 0;
+}
+
+.stranger-texte-long em {
+  font-weight: 400;
+}
+
+/* ========== SECTION 3 : DEUX PHOTOS + LÉGENDE ========== */
+
+.stranger-duo {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1%;
+  padding-right: 5%;
+}
+
+/* Chaque photo prend toute la hauteur de l'écran, sans être coupée ni déformée */
+.stranger-duo img {
+  display: block;
+  height: 100vh;
+  width: auto;
+  max-width: 46%;
+  object-fit: contain;
+}
+
+/* Légende à gauche, centrée verticalement */
+.stranger-legende {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  max-width: 16rem;
+}
+
+.stranger-legende h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.stranger-legende p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ========== SECTIONS 4 ET 5 : 4 POLAROÏDS EN BANDEAU ========== */
+
+.stranger-polaroids {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* bandeau + légendes centrés verticalement */
+  padding: 6rem 0 5rem 0;
+}
+
+/* 4 colonnes égales, photos collées bord à bord sur toute la largeur */
+.stranger-polaroids-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.stranger-polaroid {
+  margin: 0;
+}
+
+.stranger-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 19 / 20;   /* format quasi carré, même hauteur pour les 4 photos */
+  object-fit: cover;
+}
+
+.stranger-polaroid figcaption {
+  padding: 2rem 0.5rem 0 0.5rem;
+}
+
+.stranger-polaroid h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.stranger-polaroid p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ========== SECTION 6 : FABRIC (1 PHOTO) ========== */
+
+.stranger-fabric-solo {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 6%;
+  margin-bottom: 3rem;   /* air entre la section 6 et la 7 */
+}
+
+.stranger-fabric-solo img {
+  display: block;
+  height: 90vh;
+  width: auto;
+  max-width: 52%;
+  object-fit: contain;
+}
+
+/* Légende décalée vers la droite, centrée verticalement */
+.stranger-fabric-solo .stranger-legende {
+  left: 14.7%;
+  max-width: 30vw;
+}
+
+/* ========== SECTION 7 et 8 : FABRIC (BLOC DE 4) ========== */
+
+.stranger-fabric-quad {
+  position: relative;
+  box-sizing: border-box;
+  padding: 5rem 0;   /* air au-dessus et en dessous de chaque bloc de 4 */
+}
+
+/* Grille 2 x 2 à droite, collée en haut de la section */
+.stranger-fabric-grille {
+  width: 59.4%;
+  margin-left: 30.4%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3.5rem;
+}
+
+.stranger-fabric-grille img {
+  display: block;
+  width: 100%;
+    aspect-ratio: 1 / 1;   /* même cadre carré pour les 4 photos */
+  object-fit: cover;
+}
+
+/* Une seule légende pour les 4 photos, à gauche, centrée verticalement */
+.stranger-fabric-quad .stranger-legende {
+  max-width: calc(30vw - 3rem);
+}
+
+/* ========== SECTION 9 : COLLAGE FINAL ========== */
+
+.stranger-collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2110 / 1190;   /* proportions du collage */
+  margin-top: 3rem;
+}
+
+.stranger-collage img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+/* photos à plat (haut) */
+.collage-kt4 { left: 1.4%;  top: 12.8%; width: 22%;   z-index: 1; }
+.collage-kt7 { left: 26.5%; top: 2.9%;  width: 18.6%; z-index: 1; }
+.collage-kt1 { left: 46.8%; top: 2.9%;  width: 45%;   z-index: 1; }
+
+/* photos du bas, calées en bas du collage */
+.collage-kt8 { left: 36.3%; bottom: 2%; width: 45%;   z-index: 2; }  /* recouvre le bas de KT7 */
+.collage-kt6 { left: 82.4%; bottom: 2%; width: 14%;   z-index: 2; }
+.collage-kt2 { left: 17.4%; bottom: 2%; width: 14.4%; z-index: 3; }  /* chevauche KT4 et KT7 */
+
+/* bouton retour posé sur le bas de KT8 */
+.collage-retour {
+  position: absolute;
+  left: 40%;
+  bottom: 4%;
+  z-index: 5;
+}
+
+/* ========== BOUTON RETOUR ========== */
+
+.retour-expo {
+  margin: 2rem 0 1rem 0;
+  text-align: center;
+}
+
+.btn-retour {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* ========== TRÈS GRANDS ÉCRANS ========== */
+
+@media (min-width: 1600px) {
+  .page-stranger .site-name {
+    font-size: 2.8rem;
+  }
+
+  .stranger-titre {
+    font-size: 2.4rem;
+  }
+
+  .stranger-infos {
+    font-size: 1.5rem;
+    line-height: 1.9;
+    column-gap: 3rem;
+  }
+
+  .stranger-note {
+    font-size: 1.5rem;
+    line-height: 1.9;
+  }
+
+  .stranger-texte-long h2,
+  .stranger-legende h2 {
+    font-size: 1.8rem;
+  }
+
+  .stranger-texte-long p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+
+  .stranger-legende p {
+    font-size: 1.3rem;
+  }
+
+  .stranger-legende {
+    max-width: 22rem;
+  }
+
+  .stranger-polaroid h2 {
+    font-size: 1.8rem;
+  }
+
+  .stranger-polaroid p {
+    font-size: 1.3rem;
+  }
+
+  .btn-retour {
+    font-size: 1.8rem;
+    padding: 1.4rem 3.4rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 768px) {
+  /* tout s'empile : titre, infos, mention, puis affiche */
+  .stranger-intro {
+    min-height: auto;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 6rem 1.5rem 2rem 1.5rem;
+  }
+
+  .stranger-texte {
+    padding-top: 0;
+  }
+
+  .stranger-titre {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  /* comme la page yeohoon : le libellé passe au-dessus de sa valeur */
+  .stranger-infos {
+    grid-template-columns: 1fr;
+    font-size: 1rem;
+    row-gap: 0;
+  }
+
+  .stranger-infos dd {
+    margin-bottom: 1rem;
+  }
+
+  .stranger-note {
+    margin-top: 1.5rem;
+  }
+
+  .stranger-affiche {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Grand texte : le titre passe au-dessus du texte */
+  .stranger-texte-long {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .stranger-texte-long h2 {
+    text-align: left;
+    font-size: 1.05rem;
+  }
+
+  /* Photos empilées, légende en dessous */
+  .stranger-duo {
+    min-height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-right: 0;
+    margin-bottom: 3rem;   /* air entre la section 3 et la 4 */
+  }
+
+  .stranger-duo img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .stranger-legende {
+    position: static;
+    transform: none;
+    max-width: none;
+    padding: 0.5rem 1.5rem 0 1.5rem;
+  }
+
+  .stranger-legende h2 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .stranger-legende p {
+    font-size: 0.9rem;
+  }
+
+  /* Polaroïds : 2 colonnes x 2 lignes */
+  .stranger-polaroids {
+    min-height: auto;
+    padding: 0 0 2rem 0;
+  }
+
+  .stranger-polaroids-grille {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .stranger-polaroid figcaption {
+    padding: 0.75rem 0.75rem 0 0.75rem;
+  }
+
+  .stranger-polaroid h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+  }
+
+  .stranger-polaroid p {
+    font-size: 0.85rem;
+  }
+
+  /* Fabric : photos pleine largeur, légende en dessous */
+  .stranger-fabric-solo {
+    min-height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .stranger-fabric-solo img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .stranger-fabric-solo .stranger-legende,
+  .stranger-fabric-quad .stranger-legende {
+    left: auto;
+    max-width: none;
+  }
+
+  .stranger-fabric-quad {
+    padding: 1.5rem 0;
+  }
+
+  .stranger-fabric-grille {
+    width: 100%;
+    margin-left: 0;
+    gap: 0.75rem;
+  }
+
+    /* Collage final : grille de 2 colonnes au lieu du placement libre */
+  .stranger-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    aspect-ratio: auto;
+    margin-top: 1.5rem;
+  }
+ 
+  .stranger-collage img {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+ 
+  /* les 2 photos larges prennent toute la ligne, les autres vont par paires */
+  .collage-kt1 { order: 1; grid-column: 1 / -1; }
+  .collage-kt4 { order: 2; }
+  .collage-kt7 { order: 3; }
+  .collage-kt8 { order: 4; grid-column: 1 / -1; }
+  .collage-kt2 { order: 5; }
+  .collage-kt6 { order: 6; }
+ 
+  /* même cadre pour chaque paire (KT4/KT7 et KT2/KT6) */
+  .stranger-collage .collage-kt4,
+  .stranger-collage .collage-kt7,
+  .stranger-collage .collage-kt2,
+  .stranger-collage .collage-kt6 {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  .stranger-collage .collage-retour {
+    position: static;
+    order: 7;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+
+  .retour-expo {
+    margin: 2.5rem 0 3rem 0;
+  }
+}

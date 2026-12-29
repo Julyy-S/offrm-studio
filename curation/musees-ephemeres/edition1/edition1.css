@@ -1,0 +1,608 @@
+/* ========== PAGE MUSÉE ÉPHÉMÈRE : ÉDITION 1 ========== */
+
+/* La page défile : annule le blocage de hauteur de style.css */
+html,
+body.page-me1 {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.page-me1 {
+  background-color: white;
+  color: black;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding-bottom: 4rem; /* évite que le footer fixe masque le bas de page */
+}
+
+/* Logo en haut à gauche */
+.page-me1 .site-name {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5rem;
+  text-transform: lowercase;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  z-index: 12;
+}
+
+/* Thème clair pour les éléments communs */
+.page-me1 .site-name,
+.page-me1 .burger,
+.page-me1 .menu a,
+.page-me1 .language-selector,
+.page-me1 .language-selector a,
+.page-me1 .copyright {
+  color: black !important;
+  background-color: transparent !important;
+}
+
+.page-me1 .burger {
+  background-color: black !important;
+}
+
+.page-me1 .menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid black;
+}
+
+.page-me1 .menu a:hover {
+  color: black;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== SECTION 1 : TEXTE + AFFICHE À DROITE ========== */
+
+.me-intro {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 4.5rem 7% 3rem 30px;
+}
+
+.me-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 3.5rem;   /* le titre démarre plus bas que le haut de l'affiche */
+}
+
+.me-titre {
+  margin: 0 0 4rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Liste « exposants / année / par offrm / crédits » */
+.me-infos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+  row-gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.me-infos dt {
+  margin: 0;
+  font-weight: 700;
+}
+
+.me-infos dd {
+  margin: 0;
+}
+
+.me-affiche {
+  flex: 0 0 auto;
+  display: block;
+  height: 85vh;
+  width: auto;
+  max-width: 45vw;
+  object-fit: cover;
+}
+
+/* ========== SECTION 2 : GRAND TEXTE ========== */
+
+.me-texte-long {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 38% 1fr;   /* titre à gauche, texte à droite */
+  align-items: center;
+  padding: 3rem 9% 3rem 0;
+}
+
+.me-texte-long h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.me-texte-long p {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.me-texte-long p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== SECTION 3 : ARTISTE (TEXTE À GAUCHE, PHOTO À DROITE) ========== */
+
+.me-artiste {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 36fr 64fr;   /* texte étroit, grande photo */
+  column-gap: 5%;
+  align-items: center;                /* texte et photo centrés verticalement */
+  padding: 6rem 6% 6rem 5%;
+}
+
+.me-artiste-texte h2 {
+  margin: 0 0 2rem 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.me-artiste-texte p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.me-artiste-texte .me-citation {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.me-artiste > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Plusieurs paragraphes dans un texte d'artiste */
+.me-artiste-texte p + p {
+  margin-top: 1.5rem;
+}
+
+/* Texte en italique (Wodd) */
+.me-artiste-texte .me-italique {
+  font-style: italic;
+}
+
+/* ========== SECTION 4 : PHOTO HAUTE (BOUCLES D'OREILLES) ========== */
+
+.me-photo-haute {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* La photo prend toute la hauteur de l'écran, sans être coupée ni déformée */
+.me-photo-haute img {
+  display: block;
+  height: 100vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ========== SECTION 5 : GRANDE PHOTO CENTRÉE ========== */
+
+.me-photo-large {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 0;
+}
+
+.me-photo-large img {
+  display: block;
+  width: 66%;
+  height: auto;
+}
+
+/* ========== SECTION 7 : DEUX PHOTOS CÔTE À CÔTE (BORD À BORD) ========== */
+
+.me-duo {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* bandeau centré verticalement */
+  padding: 4rem 0;
+}
+
+/* 2 colonnes collées, de même hauteur (proportions de la maquette) */
+.me-duo-grille {
+  display: grid;
+  grid-template-columns: 1042fr 1074fr;
+  gap: 0;
+  align-items: start;
+}
+
+.me-duo-grille img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.wodd2 { aspect-ratio: 1042 / 813; }
+.wodd3 { aspect-ratio: 1074 / 813; }
+
+/* ========== SECTIONS TEXTE CENTRÉ (OREBLU, VÔTRES) ========== */
+
+.me-texte-centre {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;   /* bloc centré horizontalement */
+  align-items: center;       /* et verticalement */
+  padding: 6rem 0 4rem 0;
+}
+
+.me-texte-centre-bloc {
+  width: 58%;
+}
+
+.me-texte-centre h2 {
+  margin: 0 0 2rem 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.me-texte-centre p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.me-texte-centre p + p {
+  margin-top: 1.5rem;
+}
+
+.me-texte-centre .me-sous-titre {
+  text-align: left;
+}
+
+/* ========== AIR APRÈS UNE PHOTO PLEINE HAUTEUR (OREBLU, VÔTRES) ========== */
+
+.me-espace-apres {
+  margin-bottom: 4rem;   /* ajuste cette valeur pour plus ou moins d'air */
+}
+
+/* ========== SECTION CHAI : TEXTE À GAUCHE, PHOTO PLEINE HAUTEUR À DROITE ========== */
+
+.me-chai {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;          /* texte centré verticalement */
+  gap: 2%;
+  padding: 0 6.1% 0 6.6%;
+}
+
+.me-chai .me-artiste-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* La photo prend toute la hauteur de l'écran, sans être coupée ni déformée */
+.me-chai > img {
+  flex: 0 0 auto;
+  display: block;
+  height: 100vh;
+  width: auto;
+  max-width: 50%;
+  object-fit: contain;
+}
+
+/* ========== RANGÉES DE 3 PHOTOS (PHOTOS DU MUSÉE) ========== */
+
+.me-trio {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;   /* 3 photos réparties sur la largeur */
+  align-items: flex-start;
+  padding-top: 9vh;                 /* sous le logo, comme sur la maquette */
+}
+
+.me-trio img {
+  display: block;
+  width: auto;
+  max-width: 32%;
+  object-fit: contain;
+}
+
+/* Rangée du haut : 3 photos de même taille, serrées (cadres identiques, légèrement rognés) */
+.me-trio-haut {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2%;
+  align-items: start;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.me-trio-haut img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 640 / 925;   /* même cadre pour les 3 photos */
+  object-fit: cover;
+}
+
+/* Rangée du bas */
+
+
+.me-trio-bas {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2%;
+  align-items: start;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.me-trio-bas img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 640 / 925;   /* même cadre pour les 3 photos */
+  object-fit: cover;
+}
+
+/* ========== BOUTON RETOUR ========== */
+
+.retour-me {
+  margin: 2rem 0 1rem 0;
+  text-align: center;
+}
+
+.btn-retour {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* ========== TRÈS GRANDS ÉCRANS ========== */
+
+@media (min-width: 1600px) {
+  .page-me1 .site-name {
+    font-size: 2.8rem;
+  }
+
+  .me-titre {
+    font-size: 2.4rem;
+  }
+
+  .me-infos {
+    font-size: 1.5rem;
+    line-height: 1.9;
+    column-gap: 3rem;
+  }
+
+  .me-texte-long h2,
+  .me-artiste-texte h2,
+  .me-texte-centre h2 {
+    font-size: 1.8rem;
+  }
+
+  .me-texte-long p,
+  .me-artiste-texte p,
+  .me-texte-centre p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+
+  .btn-retour {
+    font-size: 1.3rem;
+    padding: 1.4rem 3.4rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 768px) {
+  /* tout s'empile : titre, infos, puis affiche */
+  .me-intro {
+    min-height: auto;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 6rem 1.5rem 2rem 1.5rem;
+  }
+
+  .me-texte {
+    padding-top: 0;
+  }
+
+  .me-titre {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  /* le libellé passe au-dessus de sa valeur */
+  .me-infos {
+    grid-template-columns: 1fr;
+    font-size: 1rem;
+    row-gap: 0;
+  }
+
+  .me-infos dd {
+    margin-bottom: 1rem;
+  }
+
+  .me-affiche {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Grand texte : le titre passe au-dessus du texte */
+  .me-texte-long {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .me-texte-long h2 {
+    text-align: left;
+    font-size: 1.05rem;
+  }
+
+  /* Artiste : texte puis photo */
+  .me-artiste {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem 3rem 1.5rem;
+  }
+
+  .me-artiste-texte h2 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .me-artiste-texte .me-citation {
+    margin-top: 1.5rem;
+  }
+
+  /* Photos seules : pleine largeur */
+  .me-photo-haute,
+  .me-photo-large {
+    min-height: auto;
+    padding: 0 0 1rem 0;
+  }
+
+  .me-photo-haute img,
+  .me-photo-large img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Duo de photos : empilées, pleine largeur */
+  .me-duo {
+    min-height: auto;
+    padding: 0 0 2rem 0;
+  }
+
+  .me-duo-grille {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .me-duo-grille img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  /* Air après les photos Oreblu / Vôtres */
+  .me-espace-apres {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Textes Oreblu / Vôtres : pleine largeur */
+  .me-texte-centre {
+    min-height: auto;
+    padding: 2rem 1.5rem 2rem 1.5rem;
+  }
+
+  .me-texte-centre-bloc {
+    width: 100%;
+  }
+
+  .me-texte-centre h2 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  /* Chai : texte puis photo */
+  .me-chai {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem 3rem 1.5rem;
+  }
+
+  .me-chai > img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Rangées de 3 photos : 3 colonnes côte à côte sur mobile */
+  .me-trio {
+    min-height: auto;
+    padding: 0 0 1rem 0;
+  }
+
+  .me-trio-haut,
+  .me-trio-bas {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2%;
+    padding: 0 3% 1rem 3%;
+    align-items: start;
+  }
+
+  .me-trio-haut img,
+  .me-trio-bas img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 640 / 925;
+    object-fit: cover;
+  }
+
+
+  .retour-me {
+    margin: 1.5rem 0 3rem 0;
+  }
+}

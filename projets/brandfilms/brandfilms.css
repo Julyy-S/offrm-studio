@@ -216,19 +216,19 @@ body.page-projet-brandfilms {
     justify-content: safe center;    /* centré, sans couper le haut si le contenu est long */
   }
   .page-projet-brandfilms .site-name {
-    font-size: 3.6rem;
+    font-size: 2.8rem;
   }
 
   body.page-projet-brandfilms {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
   }
 
   .projet-texte h1 {
-    font-size: 4.4rem;
+    font-size: 2.8rem;
   }
 
   .projet-texte p {
-    font-size: 2.1rem;
+    font-size: 1.8rem;
     line-height: 1.9;
     flex-wrap: nowrap;
     align-items: baseline;
@@ -267,7 +267,7 @@ body.page-projet-brandfilms {
   }
 
  .btn-retour {
-    font-size: 1.8rem;
+    font-size: 1.3rem;
     padding: 1.4rem 3.4rem;
   }
 }

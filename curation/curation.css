@@ -1,0 +1,346 @@
+/* ======== STYLES DE BASE POUR CURATION CULTURELLE ======== */
+
+body.page-curation {
+  background-color: white;
+  color: black;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* Paragraphe de texte centré */
+.page-curation .intro-texte {
+  max-width: 900px;
+  margin: 8rem auto 3rem auto;
+  padding: 0 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+.page-curation .intro-point {
+  width: 0.45em;
+  height: 0.45em;
+  background-color: black;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  top: -0.1em;
+}
+
+/* Paragraphes justifiés */
+.page-curation .intro-ligne-2,
+.page-curation .intro-ligne-3 {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Logo, menu, langues — en noir */
+.page-curation .site-name,
+.page-curation .burger,
+.page-curation .menu,
+.page-curation .menu a,
+.page-curation .copyright,
+.page-curation .language-selector,
+.page-curation .language-selector a {
+  color: black !important;
+  background-color: transparent !important;
+}
+
+.page-curation .burger {
+  background-color: black !important;
+}
+
+.page-curation .menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid black;
+}
+
+.page-curation .menu a:hover {
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== DESKTOP ========== */
+@media screen and (min-width: 769px) {
+  .page-curation .intro-ligne-1,
+  .page-curation .intro-ligne-2,
+  .page-curation .intro-ligne-3 {
+    margin: 0;
+  }
+
+  .page-curation .intro-point {
+    margin: 1rem;
+  }
+
+  .page-curation .intro-ligne-2 {
+    margin-top: -1rem;
+  }
+
+  .page-curation .intro-ligne-3 {
+    margin-top: 1.8rem;   /* espace entre les deux paragraphes */
+  }
+}
+
+/* ========== 2 AFFICHES ========== */
+.curation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.7rem;
+  max-width: 640px;
+  margin: 0 auto 1rem auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.affiche {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.414;   /* format affiche (A4, A3...) */
+  overflow: hidden;
+  background: #f0f0f0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.affiche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Légende posée sur l'image (comme la page production) */
+.page-curation .slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.page-curation .slide-caption p {
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+}
+
+.page-curation .btn-view {
+  background: white;
+  color: black;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  width: fit-content;
+  transition: background 0.3s ease;
+}
+
+/* Pas d'effet au survol de la photo (annule l'effet de style.css) */
+.page-curation .affiche:hover,
+.page-curation .affiche:hover img {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Effet uniquement sur le bouton "voir plus" */
+.page-curation .affiche .btn-view:hover {
+  background: #bababa;
+}
+
+/* Bouton retour services */
+.page-curation .back-button {
+  text-align: center;
+  margin: 3rem 0 3rem 0;
+}
+
+.page-curation .back-button a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid black;
+  color: black;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.page-curation .back-button a:hover {
+  background-color: black;
+  color: white;
+}
+
+/* Espace sous les affiches (desktop) + sécurité footer fixe */
+@media (min-width: 769px) {
+  html,
+  body.page-curation {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;   /* autorise le défilement : l'espace sous le bouton devient visible */
+  }
+
+  body.page-curation {
+    padding-bottom: 2rem;
+  }
+}
+
+/* ========== GRANDS ÉCRANS (1440px et +) ========== */
+@media screen and (min-width: 1440px) {
+  .page-curation .intro-texte {
+    font-size: 1.4rem;
+    line-height: 2;
+  }
+
+  .curation-grid {
+    max-width: 760px;
+    gap: 2.5rem;
+  }
+
+  .page-curation .slide-caption p {
+    font-size: 1.2rem;
+  }
+
+  .page-curation .btn-view {
+    font-size: 1rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+/* ========== TRÈS GRANDS ÉCRANS (1600px et +) : plus grand + centré ========== */
+@media (min-width: 1600px) {
+  body.page-curation {
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 6rem 0 3rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-content: safe center;
+  }
+
+  .page-curation .intro-texte {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+    font-size: 1.7rem;
+    line-height: 1.9;
+    box-sizing: border-box;
+  }
+
+  .curation-grid {
+    width: 100%;
+    max-width: min(900px, 75vh);   /* grandit avec l'écran sans dépasser sa hauteur */
+    gap: 3rem;
+  }
+
+  .page-curation .slide-caption p {
+    font-size: 1.5rem;
+  }
+
+  .page-curation .btn-view {
+    font-size: 1.15rem;
+    padding: 0.5rem 1.2rem;
+  }
+
+  .page-curation .back-button {
+    margin: 2rem 0 6rem 0;
+  }
+
+  .page-curation .back-button a {
+    padding: 1.1rem 2.8rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+@media screen and (max-width: 768px) {
+  .page-curation .intro-ligne-1,
+  .page-curation .intro-ligne-2,
+  .page-curation .intro-ligne-3 {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0.8rem 0;
+  }
+
+  .page-curation .intro-ligne-2,
+  .page-curation .intro-ligne-3 {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .page-curation .intro-ligne-3 {
+    margin-top: 1.2rem;
+  }
+
+  .page-curation .intro-point {
+    display: block;
+    margin: 1.2rem auto;
+  }
+
+  .page-curation .menu {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid black;
+    backdrop-filter: blur(4px);
+  }
+
+  .page-curation .menu a,
+  .page-curation .menu a:hover {
+    color: black;
+  }
+
+  /* 2 affiches côte à côte */
+  .curation-grid {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  /* Légende lisible sur image */
+.page-curation .slide-caption {
+  padding: 0.75rem 0.9rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+  .page-curation .slide-caption p {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .page-curation .slide-caption .btn-view {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    backdrop-filter: blur(3px);
+    background: rgba(255,255,255,0.85);
+    color: #111;
+    border-radius: 999px;
+  }
+
+  html,
+  body.page-curation {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body.page-curation {
+    padding-bottom: 3rem;
+  }
+
+  .page-curation .back-button {
+    margin: 2rem 0 4rem 0;
+  }
+}

@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>offrm studio – with offrm</title>
-  <meta name="description" content="Creative studio dedicated to brand representation, movie production and curation of exhibitions and events.">
-
+  <title>offrm studio – clients</title>
+  <meta name="description" content="Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.">
 
   <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/avecoffrm.css" />
+  <link rel="stylesheet" href="/clients/clients.css" />
   <link href="https://fonts.googleapis.com/css2?family=Asap:wght@300&display=swap" rel="stylesheet">
 
-    <!-- Favicon -->
+  <!-- Favicon -->
   <link rel="icon" href="/favicon.png" type="image/png">
 
   <!-- Open Graph / Social preview -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://offrmstudio.com/">
-  <meta property="og:title" content="offrm studio">
+  <meta property="og:url" content="https://offrmstudio.com/clients/en/">
+  <meta property="og:title" content="offrm studio – clients">
   <meta property="og:description" content="Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.">
   <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
 
@@ -28,7 +27,7 @@
     "@type": "Organization",
     "name": "offrm studio",
     "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
-    "url": "https://offrmstudio.com/withoffrm/",
+    "url": "https://offrmstudio.com/clients/en/",
     "description": "Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.",
     "logo": "https://offrmstudio.com/social-preview.png",
     "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
@@ -36,7 +35,7 @@
   </script>
 </head>
 
-<body class="page-standard">
+<body class="page-clients">
   <a href="/index.html" class="site-name">offrm studio</a>
 
   <div class="burger" onclick="toggleMenu()"></div>
@@ -45,42 +44,37 @@
     <a href="/about/">about</a>
     <a href="/equipe/members/">members</a>
     <a href="/services-en/">services</a>
-    <a href="/withoffrm/">with offrm</a>
+    <a href="/clients/en/">clients</a>
     <a href="/contact-en/">contact</a>
   </nav>
 
-  <div class="avec-offrm-wrapper">
-    <div class="avec-offrm-title">with offrm</div>
+  <main class="clients-zone">
+    <ul class="clients-liste">
+      <li>SONSOEE</li>
+      <li>ILLONA</li>
+      <li>VÔTRES</li>
 
-    <div class="artist-columns">
+      <li>MIHOMIDU</li>
+      <li>YEOHOON</li>
+      <li>WODD</li>
 
-      <div class="artist-column">
-        <div>sonsoee</div>
-        <div>glowour</div>
-        
-      </div>
+      <li>ZODAESANG</li>
+      <li>CHAI ARTWORKS</li>
+      <li>OREBLU</li>
 
-      <div class="artist-column">
-        <div>mihomidu</div>
-        <div>Illona</div>
-      </div>
-
-      <div class="artist-column">
-        <div>yeohoon</div>
-        <div>chai artworks</div>
-      </div>
-
-    </div>
-  </div>
+      <li>MAÏSANO STUDIO</li>
+      <li>VORRO NOVA SERVICE</li>
+      <li>DOLORES</li>
+    </ul>
+  </main>
 
   <div class="footer-bar">
-  <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
-  <div class="language-selector">
-    <a href="#" onclick="setLanguage('fr')">fr</a> | 
-    <a href="#" onclick="setLanguage('en')">en</a>
+    <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
   </div>
-</div>
-
 
   <script>
     function toggleMenu() {
@@ -90,16 +84,16 @@
 
     function setLanguage(lang) {
       localStorage.setItem('lang', lang);
-      if(lang === 'fr') {
-        window.location.href = '/avecoffrm/';
-      } else if(lang === 'en') {
-        window.location.href = '/withoffrm/';
+      if (lang === 'fr') {
+        window.location.href = '/clients/';
+      } else if (lang === 'en') {
+        window.location.href = '/clients/en/';
       }
     }
 
     const savedLang = localStorage.getItem('lang');
-    if(savedLang === 'fr' && window.location.pathname.includes('/withoffrm/')) {
-      window.location.href = '/avecoffrm/';
+    if (savedLang === 'fr' && window.location.pathname.includes('/clients/en/')) {
+      window.location.href = '/clients/';
     }
   </script>
 </body>

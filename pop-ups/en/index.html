@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maïsano studio popup – offrm studio</title>
+  <meta name="description" content="Solo pop-up “Maïsano studio”, 2026. Organisation, scenography and curation by offrm studio.">
+
+  <!-- styles globaux + style de la page -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/pop-ups/popupmaisano.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://offrmstudio.com/pop-ups/en/">
+  <meta property="og:title" content="offrm studio – maïsano studio popup">
+  <meta property="og:description" content="Solo pop-up “Maïsano studio”, 2026. Organisation, scenography and curation by offrm studio.">
+  <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
+
+  <!-- JSON-LD structured data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "offrm studio",
+    "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
+    "url": "https://offrmstudio.com/pop-ups/en/",
+    "description": "Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.",
+    "logo": "https://offrmstudio.com/social-preview.png",
+    "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
+  }
+  </script>
+</head>
+
+<body class="page-popup-maisano">
+  <a href="/index.html" class="site-name">offrm studio</a>
+
+  <div class="burger" onclick="toggleMenu()"></div>
+
+  <nav class="menu" id="menu">
+    <a href="/about/">about</a>
+    <a href="/equipe/members/">members</a>
+    <a href="/services-en/">services</a>
+    <a href="/clients/en/">clients</a>
+    <a href="/contact-en/">contact</a>
+  </nav>
+
+  <main>
+    <!-- Section 1 : titre, infos et affiche à droite -->
+    <section class="popup-intro">
+      <div class="popup-texte">
+        <h1 class="popup-titre">maïsano studio solo popup 2026</h1>
+
+        <dl class="popup-infos">
+          <dt>client</dt>
+          <dd>maïsano studio</dd>
+
+          <dt>year</dt>
+          <dd>2026</dd>
+
+          <dt>our work</dt>
+          <dd>organisation, scenography, curation</dd>
+
+          <dt>credits</dt>
+          <dd>venue partner hygge café</dd>
+        </dl>
+      </div>
+
+      <img class="popup-affiche" src="/pop-ups/affiche-maisano-2606.png" alt="poster for maïsano studio’s solo pop-up">
+    </section>
+
+    <!-- Section 2 : vidéo -->
+    <section class="popup-video" id="video">
+      <div class="video-embed" data-youtube="https://www.youtube.com/embed/VH9MjFYyNSE">
+        <div class="video-placeholder">
+          <p>This video is hosted on YouTube and may set cookies.</p>
+          <button class="video-consent-btn">Allow YouTube</button>
+        </div>
+
+        <iframe
+          src=""
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Section 3 : photos du pop-up -->
+    <section class="popup-collage">
+      <img class="collage-pum1" src="/pop-ups/PUM1.png" alt="pop-up">
+      <img class="collage-pum5" src="/pop-ups/PUM5.png" alt="pop-up">
+      <img class="collage-pum2" src="/pop-ups/PUM2.jpg" alt="pop-up">
+      <img class="collage-pum4" src="/pop-ups/PUM4.png" alt="pop-up">
+      <img class="collage-pum3" src="/pop-ups/PUM3.jpg" alt="pop-up">
+    </section>
+
+    <div class="retour-popup">
+      <a href="/curation/autres-evenements/en/" class="btn-retour">← back to other events</a>
+    </div>
+  </main>
+
+  <div class="footer-bar">
+    <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
+  </div>
+
+  <!-- Bandeau cookies -->
+  <div id="cookie-banner" class="cookie-banner">
+    <div class="cookie-content">
+      <p>
+        We use cookies for analytics and to display external content (like YouTube). You can accept or decline.
+      </p>
+      <div class="cookie-buttons">
+        <button id="cookie-accept">Accept</button>
+        <button id="cookie-decline" class="decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      if (lang === 'fr') {
+        window.location.href = '/pop-ups/';
+      } else if (lang === 'en') {
+        window.location.href = '/pop-ups/en/';
+      }
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'fr' && window.location.pathname.includes('/pop-ups/en/')) {
+      window.location.href = '/pop-ups/';
+    }
+  </script>
+
+  <script>
+    // Charge toutes les vidéos (utilise l'attribut data-youtube du conteneur)
+    function loadVideoEmbeds() {
+      document.querySelectorAll(".video-embed").forEach(container => {
+        const iframe = container.querySelector("iframe");
+        const youtubeUrl = container.dataset.youtube;
+        if (iframe && youtubeUrl) {
+          iframe.src = youtubeUrl;
+          container.classList.add("video-embed--loaded");
+        }
+      });
+    }
+
+    const banner = document.getElementById("cookie-banner");
+    const consent = localStorage.getItem("cookieConsent");
+
+    // Déjà accepté → charger la vidéo tout de suite
+    if (consent === "accepted") {
+      loadVideoEmbeds();
+    }
+
+    // Aucun choix fait → afficher le bandeau
+    if (!consent) {
+      banner.style.display = "block";
+    }
+
+    // Bouton « Allow YouTube » sur la vidéo
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.classList.contains("video-consent-btn")) {
+        localStorage.setItem("cookieConsent", "accepted");
+        banner.style.display = "none";
+        loadVideoEmbeds();
+      }
+    });
+
+    // Bandeau : accepter
+    document.getElementById("cookie-accept").addEventListener("click", function () {
+      localStorage.setItem("cookieConsent", "accepted");
+      banner.style.display = "none";
+      loadVideoEmbeds();
+    });
+
+    // Bandeau : refuser → YouTube ne se charge jamais
+    document.getElementById("cookie-decline").addEventListener("click", function () {
+      localStorage.setItem("cookieConsent", "declined");
+      banner.style.display = "none";
+    });
+  </script>
+</body>
+</html>

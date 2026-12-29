@@ -1,0 +1,132 @@
+/* ======== STYLES DE BASE POUR LA PAGE CLIENTS ======== */
+
+html,
+body.page-clients {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;    /* annule le blocage de hauteur de style.css */
+}
+
+body.page-clients {
+  background-color: black;
+  color: white;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* Logo, menu, langues — en blanc */
+.page-clients .site-name,
+.page-clients .menu a,
+.page-clients .copyright,
+.page-clients .language-selector,
+.page-clients .language-selector a {
+  color: white !important;
+  background-color: transparent !important;
+}
+
+.page-clients .burger {
+  background-color: white !important;
+}
+
+.page-clients .menu {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid white;
+}
+
+.page-clients .menu a:hover {
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* ========== LISTE DES CLIENTS ========== */
+
+/* Zone centrée verticalement dans l'écran */
+.clients-zone {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem;
+  box-sizing: border-box;
+}
+
+.clients-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: 6rem;
+  row-gap: 3.5rem;
+}
+
+.clients-liste li {
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: none;  /* annule la mise en minuscules de style.css */
+  white-space: nowrap;   /* un nom ne se coupe jamais sur deux lignes */
+}
+
+/* ========== GRANDS ÉCRANS (1440px et +) ========== */
+@media screen and (min-width: 1440px) {
+  .clients-liste {
+    column-gap: 7rem;
+    row-gap: 4rem;
+  }
+
+  .clients-liste li {
+    font-size: 1.35rem;
+  }
+}
+
+/* ========== TRÈS GRANDS ÉCRANS (1600px et +) ========== */
+@media (min-width: 1600px) {
+  .clients-liste {
+    column-gap: 9rem;
+    row-gap: 5rem;
+  }
+
+  .clients-liste li {
+    font-size: 1.6rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+@media screen and (max-width: 768px) {
+  .page-clients .menu {
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 1px solid white;
+    backdrop-filter: blur(4px);
+  }
+
+  .clients-zone {
+    min-height: 100dvh;
+    padding: 7rem 1rem 5rem 1rem;
+  }
+
+  /* 3 colonnes sur mobile */
+  .clients-liste {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 1.2rem;
+    row-gap: 1.8rem;
+  }
+
+  .clients-liste li {
+    font-size: clamp(0.55rem, 2.9vw, 0.8rem);   /* s'adapte à la largeur de l'écran */
+    letter-spacing: 0.01em;
+  }
+
+    html,
+  body.page-clients {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;           /* plus de scroll sur mobile */
+    overscroll-behavior: none;  /* supprime l'effet de rebond */
+  }
+
+  body.page-clients {
+    box-sizing: border-box;
+  }
+}
+

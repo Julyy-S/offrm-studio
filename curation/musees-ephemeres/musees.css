@@ -1,0 +1,180 @@
+/* ========== PAGE MUSÉES ÉPHÉMÈRES ========== */
+
+body.page-curation-musees {
+  background-color: white;
+  color: black;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding-bottom: 0.2rem; /* évite que le footer fixe masque le bas de page */
+}
+
+/* Logo en haut à gauche */
+.page-curation-musees .site-name {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5rem;
+  text-transform: lowercase;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  z-index: 12;
+}
+
+/* Thème clair pour les éléments communs */
+.page-curation-musees .site-name,
+.page-curation-musees .burger,
+.page-curation-musees .menu a,
+.page-curation-musees .language-selector,
+.page-curation-musees .language-selector a,
+.page-curation-musees .copyright {
+  color: black !important;
+  background-color: transparent !important;
+}
+
+.page-curation-musees .burger {
+  background-color: black !important;
+}
+
+.page-curation-musees .menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid black;
+}
+
+.page-curation-musees .menu a:hover {
+  color: black;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Titre de page invisible (utile pour le référencement et l'accessibilité) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ========== CONTENU ========== */
+
+.musees-wrapper {
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 8rem 14% 8rem 14%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.musees-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* « édition 2 », « édition 1 » : simple texte, sans surlignage noir */
+.musee-edition {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.musee-detail {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+/* À utiliser si une édition devient cliquable : <a class="musee-lien"> autour du titre et du détail */
+.musee-lien {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========== BOUTON RETOUR ========== */
+
+/* poussé en bas de la page, au-dessus du pied de page */
+.retour-curation {
+  margin-top: auto;
+  text-align: center;
+}
+
+.btn-retour {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* ========== TRÈS GRANDS ÉCRANS ========== */
+
+@media (min-width: 1600px) {
+  .page-curation-musees .site-name {
+    font-size: 2.8rem;
+  }
+
+  body.page-curation-musees {
+    padding-bottom: 0;
+  }
+
+  .musee-edition,
+  .musee-detail {
+    font-size: 2.2rem;
+  }
+
+  .btn-retour {
+    font-size: 1.8rem;
+    padding: 1.4rem 3.4rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 768px) {
+  body.page-curation-musees {
+    height: 100dvh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-bottom: 0;
+    overflow: hidden;           /* plus de scroll sur mobile */
+    overscroll-behavior: none;  /* supprime l'effet de rebond */
+  }
+
+  .musees-wrapper {
+    min-height: 100dvh;
+    padding: 6rem 1.5rem;
+    gap: 2rem;
+    justify-content: center;       /* secours pour les anciens navigateurs */
+    justify-content: safe center;  /* centré, sans couper le haut si le contenu est long */
+  }
+
+  .musees-liste {
+    gap: 1.1rem;
+  }
+
+  .musee-edition,
+  .musee-detail {
+    font-size: 1.05rem;
+  }
+
+  .retour-curation {
+    margin-top: 1.5rem;
+  }
+}

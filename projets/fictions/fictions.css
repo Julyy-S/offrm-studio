@@ -139,7 +139,7 @@ body.page-projet-fictions {
 
   .fictions-liste li,
   .fictions-liste a {
-    font-size: 3rem;
+    font-size: 2.1rem;
   }
 
   .retour-production {
@@ -147,7 +147,7 @@ body.page-projet-fictions {
   }
 
   .btn-retour {
-    font-size: 1.8rem;
+    font-size: 1.3rem;
     padding: 1.4rem 3.4rem;
   }
 }

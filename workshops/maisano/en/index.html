@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maïsano studio jewelry workshop – offrm studio</title>
+  <meta name="description" content="Jewelry workshop “Maïsano studio”, 2026. Organisation and scenography by offrm studio.">
+
+  <!-- styles globaux + style de la page -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/workshops/maisano/MSW.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://offrmstudio.com/workshops/maisano/en/">
+  <meta property="og:title" content="offrm studio – maïsano studio jewelry workshop">
+  <meta property="og:description" content="Jewelry workshop “Maïsano studio”, 2026. Organisation and scenography by offrm studio.">
+  <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
+
+  <!-- JSON-LD structured data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "offrm studio",
+    "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
+    "url": "https://offrmstudio.com/workshops/maisano/en/",
+    "description": "Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.",
+    "logo": "https://offrmstudio.com/social-preview.png",
+    "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
+  }
+  </script>
+</head>
+
+<body class="page-msw">
+  <a href="/index.html" class="site-name">offrm studio</a>
+
+  <div class="burger" onclick="toggleMenu()"></div>
+
+  <nav class="menu" id="menu">
+    <a href="/about/">about</a>
+    <a href="/equipe/members/">members</a>
+    <a href="/services-en/">services</a>
+    <a href="/clients/en/">clients</a>
+    <a href="/contact-en/">contact</a>
+  </nav>
+
+  <main>
+    <!-- Section 1 : titre, infos et affiche à droite -->
+    <section class="msw-intro">
+      <div class="msw-texte">
+        <h1 class="msw-titre">maïsano studio jewelry workshop 2026</h1>
+
+        <dl class="msw-infos">
+          <dt>client</dt>
+          <dd>maïsano studio</dd>
+
+          <dt>year</dt>
+          <dd>2026</dd>
+
+          <dt>our work</dt>
+          <dd>organisation, scenography</dd>
+
+          <dt>credits</dt>
+          <dd>photo by Maïsano studio,<br>workshop photographs by Coralie Huin</dd>
+        </dl>
+      </div>
+
+      <img class="msw-affiche" src="/workshops/maisano/affiche-WMS.png" alt="poster">
+    </section>
+
+    <!-- Section 2 : photos du workshop (3 en haut, 3 en bas) -->
+    <section class="msw-photos">
+      <div class="msw-rangee msw-rangee-haut">
+        <img class="ws1" src="/workshops/maisano/workshop1.png" alt="workshop">
+        <img class="ws2" src="/workshops/maisano/workshop2.png" alt="workshop">
+        <img class="ws3" src="/workshops/maisano/workshop3.png" alt="workshop">
+      </div>
+
+      <div class="msw-rangee msw-rangee-bas">
+        <img class="ws4" src="/workshops/maisano/workshop4.png" alt="workshop">
+        <img class="ws5" src="/workshops/maisano/workshop5.png" alt="workshop">
+        <img class="ws6" src="/workshops/maisano/workshop6.png" alt="workshop">
+      </div>
+    </section>
+
+    <div class="retour-msw">
+      <a href="/curation/autres-evenements/en/" class="btn-retour">← back to other events</a>
+    </div>
+  </main>
+
+  <div class="footer-bar">
+    <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      if (lang === 'fr') {
+        window.location.href = '/workshops/maisano/';
+      } else if (lang === 'en') {
+        window.location.href = '/workshops/maisano/en/';
+      }
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'fr' && window.location.pathname.includes('/workshops/maisano/en/')) {
+      window.location.href = '/workshops/maisano/';
+    }
+  </script>
+</body>
+</html>

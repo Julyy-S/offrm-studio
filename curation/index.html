@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>offrm studio – curation</title>
+  <title>offrm studio – curation culturelle</title>
   <meta name="description" content="Studio créatif dédié à la représentation de marques, à la production audiovisuelle et à la curation d'expositions et d'événements.">
 
-
   <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/curation.css" />
+  <link rel="stylesheet" href="curation.css" />
   <link href="https://fonts.googleapis.com/css2?family=Asap:wght@300&display=swap" rel="stylesheet">
 
-    <!-- Favicon -->
+  <!-- Favicon -->
   <link rel="icon" href="/favicon.png" type="image/png">
 
   <!-- Open Graph / Social preview -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://offrmstudio.com/">
-  <meta property="og:title" content="offrm studio">
+  <meta property="og:url" content="https://offrmstudio.com/curation/">
+  <meta property="og:title" content="offrm studio – curation culturelle">
   <meta property="og:description" content="Studio créatif dédié à la représentation de marques, à la production audiovisuelle et à la curation d'expositions et d'événements.">
   <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
 
@@ -39,64 +38,80 @@
 <body class="page-curation">
   <a href="/index.html" class="site-name">offrm studio</a>
 
-
   <div class="burger" onclick="toggleMenu()"></div>
 
   <nav class="menu" id="menu">
     <a href="/a_propos/">à propos</a>
     <a href="/equipe/">l'équipe</a>
     <a href="/services/">services</a>
-    <a href="/avecoffrm/">avec offrm</a>
+    <a href="/clients/">clients</a>
     <a href="/contact/">contact</a>
   </nav>
 
-<div class="intro-texte">
-  <p class="intro-ligne-1">curation d'événements</p>
-  <div class="intro-point"></div>
-  <p class="intro-ligne-2">nous organisons des expositions, performances et pop-up uniques</p>
-</div>
+  <div class="intro-texte">
+    <p class="intro-ligne-1">curation culturelle</p>
+    <div class="intro-point"></div>
+    <p class="intro-ligne-2">
+      Nous proposons du consulting et de la coordination pour vos projets culturels et évènementiels.
+      Spécialisés dans la curation, la scénographie et l’organisation d’évènements, nous réalisons des
+      expositions d’art, des pop-ups, des workshops, musées éphémères, défilés de mode et tout autre
+      manifestation culturelle en France et à l’étranger.
+    </p>
+    <p class="intro-ligne-3">
+      Offrm Studio collabore avec des marques et créateurs émergents aux univers singuliers, valorisant
+      le savoir-faire artisanal et portant une attention particulière à leur impact sur l’environnement.
+    </p>
+  </div>
 
-<div class="back-button">
-  <a href="/services/">← retour services</a>
-</div>
+  <section class="curation-grid">
+    <a href="/curation/autres-evenements/" class="affiche">
+      <img src="affiche_sonsoee_2603.png" alt="affiche exposition sonsoee">
+      <div class="slide-caption">
+        <p>autres évènements</p>
+        <span class="btn-view">voir plus</span>
+      </div>
+    </a>
 
+    <a href="/curation/musees-ephemeres/" class="affiche">
+      <img src="affiche_ME1.png" alt="affiche musée éphémère édition 1">
+      <div class="slide-caption">
+        <p>musées éphémères</p>
+        <span class="btn-view">voir plus</span>
+      </div>
+    </a>
+  </section>
 
+  <div class="back-button">
+    <a href="/services/">← retour services</a>
+  </div>
+
+  <div class="footer-bar">
+    <div class="copyright">© 2026 offrm studio. tous droits réservés.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
+  </div>
 
   <script>
     function toggleMenu() {
       const menu = document.getElementById('menu');
       menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
     }
-  </script>
 
-
-
-  <div class="footer-bar">
-  <div class="copyright">© 2026 offrm studio. Tous droits réservés.</div>
-  <div class="language-selector">
-    <a href="#" onclick="setLanguage('fr')">fr</a> | 
-    <a href="#" onclick="setLanguage('en')">en</a>
-  </div>
-
-  <script>
-  function toggleMenu() {
-    const menu = document.getElementById('menu');
-    menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
-  }
-
-  function setLanguage(lang) {
-    localStorage.setItem('lang', lang);
-    if(lang === 'fr') {
-      window.location.href = '/curation/';
-    } else if(lang === 'en') {
-      window.location.href = '/curation-en/';
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      if (lang === 'fr') {
+        window.location.href = '/curation/';
+      } else if (lang === 'en') {
+        window.location.href = '/curation-en/';
+      }
     }
-  }
 
-  const savedLang = localStorage.getItem('lang');
-  if(savedLang === 'en' && window.location.pathname.includes('/curation/')) {
-    window.location.href = '/curation-en/';
-  }
-</script>
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'fr' && window.location.pathname.includes('/curation-en/')) {
+      window.location.href = '/curation/';
+    }
+  </script>
 </body>
 </html>

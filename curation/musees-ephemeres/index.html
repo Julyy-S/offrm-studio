@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>musées éphémères – offrm studio</title>
+  <meta name="description" content="Studio créatif dédié à la représentation de marques, à la production audiovisuelle et à la curation d'expositions et d'événements.">
+
+  <!-- styles globaux + style de la page -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/curation/musees-ephemeres/musees.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://offrmstudio.com/curation/musees-ephemeres/">
+  <meta property="og:title" content="offrm studio – musées éphémères">
+  <meta property="og:description" content="Studio créatif dédié à la représentation de marques, à la production audiovisuelle et à la curation d'expositions et d'événements.">
+  <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
+
+  <!-- JSON-LD structured data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "offrm studio",
+    "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
+    "url": "https://offrmstudio.com/curation/musees-ephemeres/",
+    "description": "Studio créatif dédié à la représentation de marques, à la production audiovisuelle et à la curation d'expositions et d'événements.",
+    "logo": "https://offrmstudio.com/social-preview.png",
+    "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
+  }
+  </script>
+</head>
+
+<body class="page-curation-musees">
+  <a href="/index.html" class="site-name">offrm studio</a>
+
+  <div class="burger" onclick="toggleMenu()"></div>
+
+  <nav class="menu" id="menu">
+    <a href="/a_propos/">à propos</a>
+    <a href="/equipe/">l'équipe</a>
+    <a href="/services/">services</a>
+    <a href="/clients/">clients</a>
+    <a href="/contact/">contact</a>
+  </nav>
+
+  <main class="musees-wrapper">
+    <h1 class="visually-hidden">musées éphémères</h1>
+
+    <ul class="musees-liste">
+      <li>
+        <h2 class="musee-edition">édition 2</h2>
+        <p class="musee-detail">“wildflower room: jardin de bijoux”, paris mars 2027 (coming soon)</p>
+      </li>
+      <li>
+        <a href="/curation/musees-ephemeres/edition1/" class="musee-lien">
+          <h2 class="musee-edition">édition 1</h2>
+          <p class="musee-detail">“adorn room: bijoux &amp; matières”, paris novembre 2026</p>
+        </a>
+      </li>
+    </ul>
+
+    <div class="retour-curation">
+      <a href="/curation/" class="btn-retour">← retour curation</a>
+    </div>
+  </main>
+
+  <div class="footer-bar">
+    <div class="copyright">© 2026 offrm studio. Tous droits réservés.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      if (lang === 'fr') {
+        window.location.href = '/curation/musees-ephemeres/';
+      } else if (lang === 'en') {
+        window.location.href = '/curation/musees-ephemeres/en/';
+      }
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'fr' && window.location.pathname.includes('/curation/musees-ephemeres/en/')) {
+      window.location.href = '/curation/musees-ephemeres/';
+    }
+  </script>
+</body>
+</html>

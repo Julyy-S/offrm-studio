@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>offrm studio – curation</title>
-  <meta name="description" content="Creative studio dedicated to brand representation, movie production and curation of exhibitions and events.">
-
+  <title>offrm studio – cultural curation</title>
+  <meta name="description" content="Creative studio dedicated to brand representation, audiovisual production and the curation of exhibitions and events.">
 
   <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/curation.css" />
+  <link rel="stylesheet" href="../curation/curation.css" />
   <link href="https://fonts.googleapis.com/css2?family=Asap:wght@300&display=swap" rel="stylesheet">
 
-    <!-- Favicon -->
+  <!-- Favicon -->
   <link rel="icon" href="/favicon.png" type="image/png">
 
   <!-- Open Graph / Social preview -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://offrmstudio.com/">
-  <meta property="og:title" content="offrm studio">
-  <meta property="og:description" content="Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.">
+  <meta property="og:url" content="https://offrmstudio.com/curation-en/">
+  <meta property="og:title" content="offrm studio – cultural curation">
+  <meta property="og:description" content="Creative studio dedicated to brand representation, audiovisual production and the curation of exhibitions and events.">
   <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
 
   <!-- JSON-LD structured data (Schema.org) -->
@@ -29,7 +28,7 @@
     "name": "offrm studio",
     "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
     "url": "https://offrmstudio.com/curation-en/",
-    "description": "Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.",
+    "description": "Creative studio dedicated to brand representation, audiovisual production and the curation of exhibitions and events.",
     "logo": "https://offrmstudio.com/social-preview.png",
     "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
   }
@@ -45,26 +44,53 @@
     <a href="/about/">about</a>
     <a href="/equipe/members/">members</a>
     <a href="/services-en/">services</a>
-    <a href="/withoffrm/">with offrm</a>
+    <a href="/clients/en/">clients</a>
     <a href="/contact-en/">contact</a>
   </nav>
 
   <div class="intro-texte">
-  <p class="intro-ligne-1">event curation</p>
-  <div class="intro-point"></div>
-  <p class="intro-ligne-2">we curate art and fashion exhibitions, live performances, pop-up experiences</p>
-</div>
+    <p class="intro-ligne-1">cultural curation</p>
+    <div class="intro-point"></div>
+    <p class="intro-ligne-2">
+      We offer consulting and coordination for your cultural and event projects.
+      Specialising in curation, scenography and event organisation, we create art exhibitions,
+      pop-ups, workshops, pop-up museums, fashion shows and any other cultural event
+      in France and abroad.
+    </p>
+    <p class="intro-ligne-3">
+      Offrm Studio works with emerging brands and designers with distinctive worlds,
+      showcasing artisanal craftsmanship and paying particular attention to their environmental impact.
+    </p>
+  </div>
 
-<div class="back-button">
-  <a href="/services-en/">← back to services</a>
-</div>
+  <section class="curation-grid">
+    <a href="/curation/autres-evenements/en/" class="affiche">
+      <img src="../curation/affiche_sonsoee_2603.png" alt="sonsoee exhibition poster">
+      <div class="slide-caption">
+        <p>other events</p>
+        <span class="btn-view">view more</span>
+      </div>
+    </a>
 
+    <a href="/curation/musees-ephemeres/en/" class="affiche">
+      <img src="../curation/affiche_ME1.png" alt="pop-up museum poster, edition 1">
+      <div class="slide-caption">
+        <p>pop-up museums</p>
+        <span class="btn-view">view more</span>
+      </div>
+    </a>
+  </section>
+
+  <div class="back-button">
+    <a href="/services-en/">← back to services</a>
+  </div>
 
   <div class="footer-bar">
-  <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
-  <div class="language-selector">
-    <a href="#" onclick="setLanguage('fr')">fr</a> | 
-    <a href="#" onclick="setLanguage('en')">en</a>
+    <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
   </div>
 
   <script>
@@ -75,18 +101,17 @@
 
     function setLanguage(lang) {
       localStorage.setItem('lang', lang);
-      if(lang === 'fr') {
+      if (lang === 'fr') {
         window.location.href = '/curation/';
-      } else if(lang === 'en') {
+      } else if (lang === 'en') {
         window.location.href = '/curation-en/';
       }
     }
 
     const savedLang = localStorage.getItem('lang');
-    if(savedLang === 'fr' && window.location.pathname.includes('/curation-en/')) {
+    if (savedLang === 'fr' && window.location.pathname.includes('/curation-en/')) {
       window.location.href = '/curation/';
     }
   </script>
-
 </body>
 </html>

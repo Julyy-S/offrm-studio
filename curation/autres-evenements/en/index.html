@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>other events – offrm studio</title>
+  <meta name="description" content="Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.">
+
+  <!-- styles globaux + style de la page -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/curation/autres-evenements/event.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Asap:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://offrmstudio.com/curation/autres-evenements/en/">
+  <meta property="og:title" content="offrm studio">
+  <meta property="og:description" content="Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.">
+  <meta property="og:image" content="https://offrmstudio.com/social-preview.png">
+
+  <!-- JSON-LD structured data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "offrm studio",
+    "alternateName": ["offrmstudio", "offrm studio creative", "offrm", "offroom"],
+    "url": "https://offrmstudio.com/curation/autres-evenements/en/",
+    "description": "Creative studio dedicated to brand representation, audiovisual production and curation of exhibitions and events.",
+    "logo": "https://offrmstudio.com/social-preview.png",
+    "sameAs": ["https://www.instagram.com/offrmstudio", "https://www.linkedin.com/company/offrmstudio"]
+  }
+  </script>
+</head>
+
+<body class="page-curation-evenements">
+  <a href="/index.html" class="site-name">offrm studio</a>
+
+  <div class="burger" onclick="toggleMenu()"></div>
+
+  <nav class="menu" id="menu">
+    <a href="/about/">about</a>
+    <a href="/equipe/members/">members</a>
+    <a href="/services-en/">services</a>
+    <a href="/clients/en/">clients</a>
+    <a href="/contact-en/">contact</a>
+  </nav>
+
+  <main class="evenements-wrapper">
+    <h1 class="visually-hidden">other events</h1>
+
+    <section class="evenements-categorie">
+      <h2>exhibitions</h2>
+      <ul class="evenements-liste">
+        <li>
+          <a href="/expo/matieres-eclatantes/en/" class="evenement-lien">
+            <h3 class="evenement-marque">maïsano studio</h3>
+            <p class="evenement-detail">“matières éclatantes”, solo exhibition, november 2026</p>
+          </a>
+        </li>
+        <li>
+          <a href="/expo/stranger/en/" class="evenement-lien">
+            <h3 class="evenement-marque">sonsoee</h3>
+            <p class="evenement-detail">“stranger”, solo exhibition, march 2026</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="evenements-categorie">
+      <h2>pop-ups</h2>
+      <ul class="evenements-liste">
+        <li>
+          <a href="/pop-ups/en/" class="evenement-lien">
+            <h3 class="evenement-marque">maïsano studio</h3>
+            <p class="evenement-detail">solo pop-up, june 2026</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="evenements-categorie">
+      <h2>workshops</h2>
+      <ul class="evenements-liste">
+        <li>
+          <a href="/workshops/maisano/en/" class="evenement-lien">
+            <h3 class="evenement-marque">maïsano studio</h3>
+            <p class="evenement-detail">jewelry workshop, november 2026</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="retour-curation">
+      <a href="/curation-en/" class="btn-retour">← back to curation</a>
+    </div>
+  </main>
+
+  <div class="footer-bar">
+    <div class="copyright">© 2026 offrm studio. All rights reserved.</div>
+    <div class="language-selector">
+      <a href="#" onclick="setLanguage('fr')">fr</a> |
+      <a href="#" onclick="setLanguage('en')">en</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      if (lang === 'fr') {
+        window.location.href = '/curation/autres-evenements/';
+      } else if (lang === 'en') {
+        window.location.href = '/curation/autres-evenements/en/';
+      }
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'fr' && window.location.pathname.includes('/curation/autres-evenements/en/')) {
+      window.location.href = '/curation/autres-evenements/';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+/* ========== PAGE POP-UP : MAÏSANO STUDIO ========== */
+
+/* La page défile : annule le blocage de hauteur de style.css */
+html,
+body.page-popup-maisano {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html {
+  scroll-behavior: smooth;   /* la flèche descend en douceur jusqu'à la vidéo */
+}
+
+body.page-popup-maisano {
+  background-color: white;
+  color: black;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  margin: 0;
+  padding-bottom: 4rem; /* évite que le footer fixe masque le bas de page */
+}
+
+/* Logo en haut à gauche */
+.page-popup-maisano .site-name {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5rem;
+  text-transform: lowercase;
+  font-family: 'Asap', sans-serif;
+  font-weight: 300;
+  z-index: 12;
+}
+
+/* Thème clair pour les éléments communs */
+.page-popup-maisano .site-name,
+.page-popup-maisano .burger,
+.page-popup-maisano .menu a,
+.page-popup-maisano .language-selector,
+.page-popup-maisano .language-selector a,
+.page-popup-maisano .copyright {
+  color: black !important;
+  background-color: transparent !important;
+}
+
+.page-popup-maisano .burger {
+  background-color: black !important;
+}
+
+.page-popup-maisano .menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid black;
+}
+
+.page-popup-maisano .menu a:hover {
+  color: black;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== SECTION 1 : TEXTE + AFFICHE À DROITE ========== */
+
+.popup-intro {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 4.5rem 7% 3rem 30px;
+}
+
+.popup-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 3.5rem;   /* le titre démarre plus bas que le haut de l'affiche */
+}
+
+.popup-titre {
+  margin: 0 0 4rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Liste « client / année / par offrm / crédits » */
+.popup-infos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+  row-gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.popup-infos dt {
+  margin: 0;
+  font-weight: 700;
+}
+
+.popup-infos dd {
+  margin: 0;
+}
+
+.popup-affiche {
+  flex: 0 0 auto;
+  display: block;
+  height: 85vh;
+  width: auto;
+  max-width: 45vw;
+  object-fit: cover;
+}
+
+
+/* ========== SECTION 2 : VIDÉO ========== */
+
+.popup-video {
+  padding: 2rem 0 3rem 0;
+  scroll-margin-top: 2rem;
+}
+
+/* Vidéo responsive (16:9) */
+.video-embed {
+  position: relative;
+  width: 60%;
+  padding-top: 33.75%;   /* ratio 16:9 pour 60 % de largeur */
+  margin: 0 auto;
+  overflow: hidden;
+  background: #145B72;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: none;          /* masquée tant que YouTube n'est pas autorisé */
+}
+
+.video-embed.video-embed--loaded iframe {
+  display: block;
+}
+
+/* Message de consentement (RGPD) */
+.video-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: white;
+  font-size: 1.25rem;
+  letter-spacing: 0.2px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.video-embed.video-embed--loaded .video-placeholder {
+  display: none;
+}
+
+.video-consent-btn {
+  margin-top: 10px;
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ========== SECTION 3 : COLLAGE DE PHOTOS ========== */
+
+.popup-collage {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 2110 / 1190;   /* proportions de la maquette */
+  margin: 1rem auto 0 auto;
+}
+
+.popup-collage img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+/* rangée du haut */
+.collage-pum1 { left: 0.7%;  top: 10.4%; width: 38.6%; }
+.collage-pum5 { left: 41.3%; top: 7.6%;  width: 36.3%; }
+.collage-pum3 { left: 79.1%; top: 18.4%; width: 17.5%; }
+
+/* rangée du bas, calée en bas du collage */
+.collage-pum2 { left: 0.7%;  bottom: 2%; width: 48.1%; }
+.collage-pum4 { left: 53.1%; bottom: 1%;   width: 21.7%; }
+
+/* ========== BANDEAU COOKIES ========== */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 9999;
+  font-family: sans-serif;
+}
+
+.cookie-buttons {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.cookie-buttons button {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#cookie-accept {
+  background: black;
+  color: white;
+}
+
+#cookie-decline {
+  background: #ddd;
+}
+
+/* ========== BOUTON RETOUR ========== */
+
+.retour-popup {
+  margin: 4rem 0 1rem 0;   /* air avant le bouton (avant : 1rem) */
+  text-align: center;
+}
+
+.btn-retour {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* ========== TRÈS GRANDS ÉCRANS ========== */
+
+@media (min-width: 1600px) {
+  .page-popup-maisano .site-name {
+    font-size: 2.8rem;
+  }
+
+  .popup-titre {
+    font-size: 2.4rem;
+  }
+
+  .popup-infos {
+    font-size: 1.5rem;
+    line-height: 1.9;
+    column-gap: 3rem;
+  }
+
+
+  .video-placeholder {
+    font-size: 1.6rem;
+  }
+
+  .btn-retour {
+    font-size: 1.8rem;
+    padding: 1.4rem 3.4rem;
+  }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 768px) {
+  /* tout s'empile : titre, infos, puis affiche */
+  .popup-intro {
+    min-height: auto;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 6rem 1.5rem 2rem 1.5rem;
+  }
+
+  .popup-texte {
+    padding-top: 0;
+  }
+
+  .popup-titre {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  /* le libellé passe au-dessus de sa valeur */
+  .popup-infos {
+    grid-template-columns: 1fr;
+    font-size: 1rem;
+    row-gap: 0;
+  }
+
+  .popup-infos dd {
+    margin-bottom: 1rem;
+  }
+
+  .popup-affiche {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+
+  .popup-video {
+    padding: 1rem 0 2rem 0;
+  }
+
+  .video-embed {
+    width: 98%;
+    padding-top: 55%;
+  }
+
+  .video-placeholder {
+    font-size: 0.85rem;
+  }
+
+  /* Collage : grille simple (3 photos pleine largeur, puis 2 portraits côte à côte) */
+  .popup-collage {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .popup-collage img {
+    position: static;
+    width: 100%;
+  }
+
+  .collage-pum1,
+  .collage-pum5,
+  .collage-pum2 {
+    grid-column: 1 / -1;
+  }
+
+      /* les 2 photos côte à côte (PUM3 et PUM4) : même taille */
+  .popup-collage .collage-pum3,
+  .popup-collage .collage-pum4 {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .retour-popup {
+    margin: 1.5rem 0 3rem 0;
+  }
+}
