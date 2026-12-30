@@ -134,9 +134,19 @@ body.page-curation-musees {
     padding-bottom: 0;
   }
 
+  .musees-wrapper {
+    max-width: none;      /* toute la largeur, comme sur écran normal */
+    padding-top: 20vh;    /* plus d'air au-dessus du texte */
+  }
+
   .musee-edition,
   .musee-detail {
     font-size: 2.2rem;
+  }
+
+  /* Les descriptions restent sur une seule ligne */
+  .musee-detail {
+    white-space: nowrap;
   }
 
   .btn-retour {

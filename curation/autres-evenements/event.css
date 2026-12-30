@@ -154,6 +154,7 @@ body.page-curation-evenements {
   }
 
   .evenements-wrapper {
+    max-width: none;               /* toute la largeur, comme sur écran normal */
     min-height: 100vh;
     padding: 8rem 14%;
     justify-content: center;       /* secours pour les anciens navigateurs */
@@ -164,6 +165,11 @@ body.page-curation-evenements {
   .evenement-marque,
   .evenement-detail {
     font-size: 2.2rem;
+  }
+
+  /* Les descriptions restent sur une seule ligne */
+  .evenement-detail {
+    white-space: nowrap;
   }
 
   .retour-curation {
